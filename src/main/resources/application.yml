@@ -1,0 +1,27 @@
+server:
+  port: 8547
+spring:
+  application:
+    name: milvus-demo-boot
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        enabled: true
+        model: nomic-embed-text
+      chat:
+        enabled: true
+        model: "qwen3:8b"
+    vectorstore:
+      milvus:
+        client:
+          host: "localhost"
+          port: 19530
+          username: "root"
+          password: "milvus"
+        databaseName: "default"
+        collectionName: "vector_store"
+        embeddingDimension: 768
+        indexType: IVF_FLAT
+        metricType: COSINE
+        initialize-schema: true
